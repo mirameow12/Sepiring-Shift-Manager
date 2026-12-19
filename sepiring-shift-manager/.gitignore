@@ -1,0 +1,20 @@
+# Dependencies and build output
+node_modules
+dist
+dist-ssr
+*.local
+
+# Firebase keys stay on your own laptop. Copy .env.example to .env instead.
+.env
+.env.*
+!.env.example
+
+# Firebase CLI cache
+.firebase
+
+# Logs and editor files
+*.log
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
