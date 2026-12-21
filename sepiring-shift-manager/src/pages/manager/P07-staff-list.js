@@ -1,4 +1,4 @@
-// P07 Staff list (UC16). Owner: Nur Syarafeena.
+// P07 Staff list (UC16).
 // Screen draft: P07 on the design canvas, "Screen drafts" page.
 // Replace the TODO card below with the real page. Keep the default export shape:
 //   title: shown in the browser tab (and the phone header)
@@ -17,7 +17,7 @@ export default {
   title: 'Staff list',
   render(el, { profile }) {
     el.innerHTML = `
-      ${pageHeader('Staff list', 'Owner: Nur Syarafeena · UC16')}
+      ${pageHeader('Staff list', 'UC16')}
       <section class="card todo">
         <h2>To build</h2>
         <ul>

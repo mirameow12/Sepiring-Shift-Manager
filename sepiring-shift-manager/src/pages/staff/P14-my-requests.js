@@ -1,4 +1,4 @@
-// P14 My requests (UC07, UC11). Owner: Nur Rihhadatul Aisy.
+// P14 My requests (UC07, UC11). 
 // Screen draft: P14 on the design canvas, "Screen drafts" page.
 // Replace the TODO card below with the real page. Keep the default export shape:
 //   title: shown in the browser tab (and the phone header)
@@ -18,7 +18,7 @@ export default {
   title: 'My requests',
   render(el, { profile }) {
     el.innerHTML = `
-      ${pageHeader('My requests', 'Owner: Nur Rihhadatul Aisy · UC07, UC11')}
+      ${pageHeader('My requests', 'UC07, UC11')}
       ${requestTabs('/staff/requests')}
       <section class="card todo">
         <h2>To build</h2>

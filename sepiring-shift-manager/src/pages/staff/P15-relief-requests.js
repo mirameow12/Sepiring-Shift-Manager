@@ -1,4 +1,4 @@
-// P15 Relief requests (UC14). Owner: Nur Izyani Najihah.
+// P15 Relief requests (UC14). 
 // Screen draft: P15 on the design canvas, "Screen drafts" page.
 // Replace the TODO card below with the real page. Keep the default export shape:
 //   title: shown in the browser tab (and the phone header)
@@ -18,7 +18,7 @@ export default {
   title: 'Relief requests',
   render(el, { profile }) {
     el.innerHTML = `
-      ${pageHeader('Relief requests', 'Owner: Nur Izyani Najihah · UC14')}
+      ${pageHeader('Relief requests', 'UC14')}
       ${requestTabs('/staff/relief')}
       <section class="card todo">
         <h2>To build</h2>

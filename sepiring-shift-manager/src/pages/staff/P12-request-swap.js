@@ -1,4 +1,4 @@
-// P12 Request a swap (UC06). Owner: Nur Alya Batrisyia.
+// P12 Request a swap (UC06). 
 // Screen draft: P12 on the design canvas, "Screen drafts" page.
 // Replace the TODO card below with the real page. Keep the default export shape:
 //   title: shown in the browser tab (and the phone header)
@@ -18,7 +18,7 @@ export default {
   title: 'Request a swap',
   render(el, { profile }) {
     el.innerHTML = `
-      ${pageHeader('Request a swap', 'Owner: Nur Alya Batrisyia · UC06')}
+      ${pageHeader('Request a swap', 'UC06')}
       ${requestTabs('/staff/swap')}
       <section class="card todo">
         <h2>To build</h2>

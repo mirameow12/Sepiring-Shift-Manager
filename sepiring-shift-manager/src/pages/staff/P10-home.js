@@ -1,4 +1,4 @@
-// P10 Home (UC05). Owner: Mira Sofea.
+// P10 Home (UC05). 
 // Screen draft: P10 on the design canvas, "Screen drafts" page.
 // Replace the TODO card below with the real page. Keep the default export shape:
 //   title: shown in the browser tab (and the phone header)
@@ -17,7 +17,7 @@ export default {
   title: 'Home',
   render(el, { profile }) {
     el.innerHTML = `
-      ${pageHeader('Home', 'Owner: Mira Sofea · UC05')}
+      ${pageHeader('Home', 'UC05')}
       <section class="card todo">
         <h2>To build</h2>
         <ul>

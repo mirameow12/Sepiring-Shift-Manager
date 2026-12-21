@@ -1,4 +1,4 @@
-// Shared by P09 manager and P09 staff (UC18). Owner: Nur Syarafeena.
+// Shared by P09 manager and P09 staff (UC18).
 // This is a WORKED EXAMPLE of a finished page: live Firestore data, loading/empty/error states,
 // escaping user text, and stopping the listener when the user leaves. Copy this pattern.
 import { db } from '../firebase.js';

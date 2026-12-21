@@ -17,7 +17,7 @@ export default {
   title: 'Dashboard',
   render(el, { profile }) {
     el.innerHTML = `
-      ${pageHeader('Dashboard', 'Owner: Nur Izyani Najihah · UC12, UC18')}
+      ${pageHeader('Dashboard', 'UC12, UC18')}
       <section class="card todo">
         <h2>To build</h2>
         <ul>

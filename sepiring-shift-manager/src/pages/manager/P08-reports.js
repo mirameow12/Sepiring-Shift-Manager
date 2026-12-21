@@ -1,4 +1,4 @@
-// P08 Reports (UC17). Owner: Nur Syarafeena.
+// P08 Reports (UC17). 
 // Screen draft: P08 on the design canvas, "Screen drafts" page.
 // Replace the TODO card below with the real page. Keep the default export shape:
 //   title: shown in the browser tab (and the phone header)
@@ -17,7 +17,7 @@ export default {
   title: 'Reports',
   render(el, { profile }) {
     el.innerHTML = `
-      ${pageHeader('Reports', 'Owner: Nur Syarafeena · UC17')}
+      ${pageHeader('Reports', 'UC17')}
       <section class="card todo">
         <h2>To build</h2>
         <ul>

@@ -1,4 +1,4 @@
-// P06 Emergency cover (UC12, UC13, UC15). Owner: Nur Izyani Najihah.
+// P06 Emergency cover (UC12, UC13, UC15).
 // Screen draft: P06 on the design canvas, "Screen drafts" page.
 // Replace the TODO card below with the real page. Keep the default export shape:
 //   title: shown in the browser tab (and the phone header)
@@ -17,7 +17,7 @@ export default {
   title: 'Emergency cover',
   render(el, { profile }) {
     el.innerHTML = `
-      ${pageHeader('Emergency cover', 'Owner: Nur Izyani Najihah · UC12, UC13, UC15')}
+      ${pageHeader('Emergency cover', 'UC12, UC13, UC15')}
       <section class="card todo">
         <h2>To build</h2>
         <ul>

@@ -1,4 +1,4 @@
-// P09 Notifications, manager view (UC18). Owner: Nur Syarafeena. Finished example page.
+// P09 Notifications, manager view (UC18). Finished example page.
 import { renderNotifications } from '../notificationsList.js';
 
 export default {

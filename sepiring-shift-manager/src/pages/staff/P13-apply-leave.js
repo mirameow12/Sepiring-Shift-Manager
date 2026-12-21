@@ -1,4 +1,4 @@
-// P13 Apply for leave or MC (UC09). Owner: Nur Rihhadatul Aisy.
+// P13 Apply for leave or MC (UC09). 
 // Screen draft: P13 on the design canvas, "Screen drafts" page.
 // Replace the TODO card below with the real page. Keep the default export shape:
 //   title: shown in the browser tab (and the phone header)
@@ -18,7 +18,7 @@ export default {
   title: 'Apply for leave or MC',
   render(el, { profile }) {
     el.innerHTML = `
-      ${pageHeader('Apply for leave or MC', 'Owner: Nur Rihhadatul Aisy · UC09')}
+      ${pageHeader('Apply for leave or MC', 'UC09')}
       ${requestTabs('/staff/leave')}
       <section class="card todo">
         <h2>To build</h2>

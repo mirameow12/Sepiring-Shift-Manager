@@ -1,4 +1,4 @@
-// P11 My schedule (UC05). Owner: Mira Sofea.
+// P11 My schedule (UC05). 
 // Screen draft: P11 on the design canvas, "Screen drafts" page.
 // Replace the TODO card below with the real page. Keep the default export shape:
 //   title: shown in the browser tab (and the phone header)
@@ -17,7 +17,7 @@ export default {
   title: 'My schedule',
   render(el, { profile }) {
     el.innerHTML = `
-      ${pageHeader('My schedule', 'Owner: Mira Sofea · UC05')}
+      ${pageHeader('My schedule', 'UC05')}
       <section class="card todo">
         <h2>To build</h2>
         <ul>

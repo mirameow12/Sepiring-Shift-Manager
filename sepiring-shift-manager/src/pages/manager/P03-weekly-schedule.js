@@ -1,4 +1,4 @@
-// P03 Weekly schedule (UC02, UC03, UC04). Owner: Mira Sofea.
+// P03 Weekly schedule (UC02, UC03, UC04).
 // Screen draft: P03 on the design canvas, "Screen drafts" page.
 // Replace the TODO card below with the real page. Keep the default export shape:
 //   title: shown in the browser tab (and the phone header)
@@ -17,7 +17,7 @@ export default {
   title: 'Weekly schedule',
   render(el, { profile }) {
     el.innerHTML = `
-      ${pageHeader('Weekly schedule', 'Owner: Mira Sofea · UC02, UC03, UC04')}
+      ${pageHeader('Weekly schedule', 'UC02, UC03, UC04')}
       <section class="card todo">
         <h2>To build</h2>
         <ul>

@@ -1,4 +1,4 @@
-// P05 Leave and MC (UC10). Owner: Nur Rihhadatul Aisy.
+// P05 Leave and MC (UC10).
 // Screen draft: P05 on the design canvas, "Screen drafts" page.
 // Replace the TODO card below with the real page. Keep the default export shape:
 //   title: shown in the browser tab (and the phone header)
@@ -17,7 +17,7 @@ export default {
   title: 'Leave and MC',
   render(el, { profile }) {
     el.innerHTML = `
-      ${pageHeader('Leave and MC', 'Owner: Nur Rihhadatul Aisy · UC10')}
+      ${pageHeader('Leave and MC', 'UC10')}
       <section class="card todo">
         <h2>To build</h2>
         <ul>

@@ -24,7 +24,7 @@ service cloud.firestore {
     // P12 request (staff), P14 colleague agrees, P04 manager decides (UC06-UC08)
     match /swapRequests/{id} {
       allow read: if signedIn();
-      allow create: if signedIn() && request.resource.data.requesterId == myId();
+      allow create: if isManager() || (signedIn() && request.resource.data.requesterId == myId());
       allow update: if isManager()
         || (signedIn() && resource.data.colleagueId == myId()
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['colleagueStatus', 'colleagueRespondedAt']));
@@ -33,7 +33,7 @@ service cloud.firestore {
     // P13 apply (staff), P05 manager decides (UC09-UC11)
     match /leaveRequests/{id} {
       allow read: if isManager() || (signedIn() && resource.data.staffId == myId());
-      allow create: if signedIn() && request.resource.data.staffId == myId();
+      allow create: if isManager() || (signedIn() && request.resource.data.staffId == myId());
       allow update: if isManager();
     }
 

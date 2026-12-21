@@ -1,4 +1,4 @@
-// P04 Swap approvals (UC08). Owner: Nur Alya Batrisyia.
+// P04 Swap approvals (UC08).
 // Screen draft: P04 on the design canvas, "Screen drafts" page.
 // Replace the TODO card below with the real page. Keep the default export shape:
 //   title: shown in the browser tab (and the phone header)
@@ -17,7 +17,7 @@ export default {
   title: 'Swap approvals',
   render(el, { profile }) {
     el.innerHTML = `
-      ${pageHeader('Swap approvals', 'Owner: Nur Alya Batrisyia · UC08')}
+      ${pageHeader('Swap approvals', 'UC08')}
       <section class="card todo">
         <h2>To build</h2>
         <ul>
