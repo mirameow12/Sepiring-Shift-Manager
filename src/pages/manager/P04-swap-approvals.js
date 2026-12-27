@@ -10,22 +10,26 @@ import { sendNotification } from '../../services/notify.js';
 import { esc, chip, pageHeader, toast, loading, emptyState, errorState } from '../../services/ui.js';
 import { shortDate, timeLabel } from '../../services/dates.js';
 
-function shiftText(code) {
-  const s = SHIFTS[code];
-  return s ? `${s.label} (${code}) · ${s.time}` : (code || '—');
+function shiftLabel(code) {
+  return SHIFTS[code]?.label || code || '—';
 }
 
-function colleagueChip(colleagueStatus) {
-  if (colleagueStatus === 'Agreed') return chip('Colleague agreed', 'ok');
-  if (colleagueStatus === 'Declined') return chip('Colleague declined', 'err');
-  return chip('Waiting for colleague', 'warn');
+function firstNameOf(fullName, fallbackId) {
+  const name = (fullName || '').trim();
+  return name ? name.split(/\s+/)[0] : (fallbackId || 'Staff');
+}
+
+function colleagueChip(colleagueStatus, colFirst) {
+  if (colleagueStatus === 'Agreed') return chip(`${colFirst} agreed`, 'ok');
+  if (colleagueStatus === 'Declined') return chip(`${colFirst} declined`, 'err');
+  return chip(`Waiting for ${colFirst} to agree`, 'warn');
 }
 
 export default {
   title: 'Swap approvals',
   render(el) {
     el.innerHTML = `
-      ${pageHeader('Swap approvals', 'Review shift swap requests after both staff agree.')}
+      ${pageHeader('Swap approvals', 'Colleagues agree first, then you approve. Both staff are notified of your decision.')}
       <div class="p04-tabs" role="tablist" aria-label="Swap request views">
         <button type="button" role="tab" id="tab-pending" class="on" aria-selected="true">Pending</button>
         <button type="button" role="tab" id="tab-history" aria-selected="false">History</button>
@@ -39,18 +43,44 @@ export default {
     let activeTab = 'pending';
     let swaps = [];
     let staffMap = new Map();
+    let assignmentsByDate = new Map();
     let rejectingId = null;
     let busyId = null;
     let loadedSwaps = false;
     let loadError = null;
 
     const staffName = (id) => staffMap.get(id)?.name || id || 'Unknown';
+    const isARM = (id) => /assistant restaurant manager|\barm\b/i.test(staffMap.get(id)?.position || '');
+
+    function conflictChip(swap) {
+      if (swap.status !== STATUS.pending || swap.colleagueStatus !== 'Agreed') return '';
+      const dayAssigns = assignmentsByDate.get(swap.date);
+      if (!dayAssigns || !dayAssigns.length) return chip('No conflict after swap', 'ok');
+
+      const dayShort = shortDate(swap.date).split(' ')[0];
+      for (const code of [swap.requesterShift, swap.colleagueShift]) {
+        const currentShift = dayAssigns.filter((a) => a.shiftType === code);
+        const hadARM = currentShift.some((a) => isARM(a.staffId));
+        if (!hadARM) continue;
+
+        const afterStaffIds = currentShift
+          .map((a) => {
+            if (a.staffId === swap.requesterId) return swap.colleagueId;
+            if (a.staffId === swap.colleagueId) return swap.requesterId;
+            return a.staffId;
+          });
+        const hasARMAfter = afterStaffIds.some((id) => isARM(id));
+        if (!hasARMAfter) {
+          return chip(`${dayShort} ${shiftLabel(code)} would have no ARM`, 'warn');
+        }
+      }
+      return chip('No conflict after swap', 'ok');
+    }
 
     function updateTabButtons() {
       const pendingCount = swaps.filter((s) => s.status === STATUS.pending).length;
-      const historyCount = swaps.length - pendingCount;
       tabPending.textContent = `Pending (${pendingCount})`;
-      tabHistory.textContent = `History (${historyCount})`;
+      tabHistory.textContent = 'History';
       tabPending.classList.toggle('on', activeTab === 'pending');
       tabHistory.classList.toggle('on', activeTab === 'history');
       tabPending.setAttribute('aria-selected', String(activeTab === 'pending'));
@@ -82,70 +112,65 @@ export default {
       listEl.innerHTML = visible.map((s) => {
         const reqName = staffName(s.requesterId);
         const colName = staffName(s.colleagueId);
+        const reqFirst = firstNameOf(reqName, s.requesterId);
+        const colFirst = firstNameOf(colName, s.colleagueId);
         const dateStr = s.date ? shortDate(s.date) : '—';
         const isPending = s.status === STATUS.pending;
         const canApprove = isPending && s.colleagueStatus === 'Agreed' && busyId !== s.id;
         const isBusy = busyId === s.id;
         const showRejectForm = isPending && rejectingId === s.id;
+        const showRejectBtn = isPending && s.colleagueStatus !== 'Waiting' && !showRejectForm;
 
         return `
-          <article class="card p04-card" data-id="${esc(s.id)}">
-            <div class="p04-head">
-              <div class="p04-title">
-                <h2>${esc(reqName)} ↔ ${esc(colName)}</h2>
-                <span class="muted small">${esc(dateStr)}${s.submittedAt ? ` · Requested ${esc(timeLabel(s.submittedAt))}` : ''}</span>
+          <article class="card p04-card${showRejectForm ? ' rejecting' : ''}" data-id="${esc(s.id)}">
+            <div class="p04-row">
+              <div class="p04-info">
+                <div class="p04-title-line">
+                  <h2>${esc(reqName)} ↔ ${esc(colName)}</h2>
+                  ${chip(s.status || STATUS.pending)}
+                </div>
+
+                <div class="small">
+                  ${esc(dateStr)} · ${esc(reqFirst)}: ${esc(shiftLabel(s.requesterShift))} → ${esc(shiftLabel(s.colleagueShift))} · ${esc(colFirst)}: ${esc(shiftLabel(s.colleagueShift))} → ${esc(shiftLabel(s.requesterShift))}
+                </div>
+
+                ${s.reason ? `<div class="muted small">Reason: ${esc(s.reason)}</div>` : ''}
+
+                <div class="p04-meta-line">
+                  ${colleagueChip(s.colleagueStatus, colFirst)}
+                  ${conflictChip(s)}
+                  ${s.submittedAt ? `<span class="muted small">Submitted ${esc(timeLabel(s.submittedAt))}</span>` : ''}
+                </div>
+
+                ${!isPending && s.decisionReason ? `
+                  <div class="small" style="margin-top:4px;">
+                    <span class="muted">Decision note:</span> ${esc(s.decisionReason)}
+                  </div>` : ''}
+                ${!isPending && s.decidedAt ? `
+                  <div class="muted small">Decided ${esc(timeLabel(s.decidedAt))}</div>` : ''}
               </div>
-              <div class="p04-chips">
-                ${colleagueChip(s.colleagueStatus)}
-                ${chip(s.status || STATUS.pending)}
-              </div>
+
+              ${isPending && !showRejectForm ? `
+                <div class="p04-actions">
+                  ${showRejectBtn ? `
+                    <button type="button" class="btn2 danger" data-action="open-reject" data-id="${esc(s.id)}" ${isBusy ? 'disabled' : ''}>
+                      Reject
+                    </button>` : ''}
+                  <button type="button" class="btn ok" data-action="approve" data-id="${esc(s.id)}" ${canApprove ? '' : 'disabled'}>
+                    ${isBusy ? 'Saving…' : 'Approve swap'}
+                  </button>
+                </div>` : ''}
             </div>
-
-            <div class="p04-shifts">
-              <div class="p04-shift-item">
-                <span class="muted small">${esc(reqName)} (${esc(s.requesterId)})</span>
-                <span><strong>${esc(shiftText(s.requesterShift))}</strong> → ${esc(shiftText(s.colleagueShift))}</span>
-              </div>
-              <div class="p04-shift-item">
-                <span class="muted small">${esc(colName)} (${esc(s.colleagueId)})</span>
-                <span><strong>${esc(shiftText(s.colleagueShift))}</strong> → ${esc(shiftText(s.requesterShift))}</span>
-              </div>
-            </div>
-
-            <p class="small" style="margin:0;">
-              <span class="muted">Reason:</span> ${esc(s.reason || '—')}
-            </p>
-
-            ${!isPending && s.decisionReason ? `
-              <p class="small" style="margin:0;">
-                <span class="muted">Decision note:</span> ${esc(s.decisionReason)}
-              </p>` : ''}
-
-            ${!isPending && s.decidedAt ? `
-              <p class="muted small" style="margin:0;">Decided ${esc(timeLabel(s.decidedAt))}</p>` : ''}
-
-            ${isPending ? `
-              <div class="p04-actions">
-                <button type="button" class="btn ok" data-action="approve" data-id="${esc(s.id)}" ${canApprove ? '' : 'disabled'}>
-                  ${isBusy ? 'Saving…' : 'Approve swap'}
-                </button>
-                <button type="button" class="btn2 danger" data-action="open-reject" data-id="${esc(s.id)}" ${isBusy ? 'disabled' : ''}>
-                  Reject
-                </button>
-                ${s.colleagueStatus !== 'Agreed'
-                  ? `<span class="muted small">${s.colleagueStatus === 'Declined' ? 'Colleague declined this swap.' : 'Approve is enabled once colleague agrees.'}</span>`
-                  : ''}
-              </div>` : ''}
 
             ${showRejectForm ? `
               <form class="p04-reject-form" data-id="${esc(s.id)}">
                 <label class="lbl">
-                  Reason for rejection
-                  <input class="inp" type="text" name="reason" placeholder="e.g. Minimum opening staff needed" required />
+                  Reason for rejecting (sent to both staff)
+                  <textarea class="inp" name="reason" rows="2" placeholder="e.g. Sunday closing needs an Assistant Restaurant Manager on shift." required></textarea>
                 </label>
-                <div class="p04-actions">
-                  <button type="submit" class="btn danger" ${isBusy ? 'disabled' : ''}>${isBusy ? 'Rejecting…' : 'Confirm reject'}</button>
+                <div class="p04-reject-actions">
                   <button type="button" class="btn2" data-action="cancel-reject" ${isBusy ? 'disabled' : ''}>Cancel</button>
+                  <button type="submit" class="btn danger" ${isBusy ? 'disabled' : ''}>${isBusy ? 'Rejecting…' : 'Confirm reject'}</button>
                 </div>
               </form>` : ''}
           </article>`;
@@ -157,7 +182,6 @@ export default {
       busyId = swap.id;
       draw();
       try {
-        // Find both staff assignments on the swap date so we can exchange their staffId.
         const snap = await getDocs(query(collection(db, COL.assignments), where('date', '==', swap.date)));
         const docsOnDate = snap.docs.map((d) => ({ id: d.id, ref: d.ref, ...d.data() }));
         const reqAssign = docsOnDate.find((a) => a.staffId === swap.requesterId);
@@ -260,7 +284,7 @@ export default {
       } else if (action === 'open-reject' && swap) {
         rejectingId = id;
         draw();
-        listEl.querySelector(`.p04-reject-form[data-id="${CSS.escape(id)}"] input[name="reason"]`)?.focus();
+        listEl.querySelector(`.p04-reject-form[data-id="${CSS.escape(id)}"] textarea[name="reason"]`)?.focus();
       } else if (action === 'cancel-reject') {
         rejectingId = null;
         draw();
@@ -289,6 +313,17 @@ export default {
       draw();
     });
 
+    const stopAssignments = onSnapshot(collection(db, COL.assignments), (snap) => {
+      const byDate = new Map();
+      for (const d of snap.docs) {
+        const data = { id: d.id, ...d.data() };
+        if (!byDate.has(data.date)) byDate.set(data.date, []);
+        byDate.get(data.date).push(data);
+      }
+      assignmentsByDate = byDate;
+      draw();
+    });
+
     const stopSwaps = onSnapshot(collection(db, COL.swapRequests), (snap) => {
       swaps = snap.docs
         .map((d) => ({ id: d.id, ...d.data() }))
@@ -303,6 +338,7 @@ export default {
 
     return () => {
       stopStaff();
+      stopAssignments();
       stopSwaps();
     };
   },
