@@ -1,0 +1,84 @@
+/* P04 Swap approvals page-specific styles */
+.p04-tabs {
+  display: inline-flex;
+  gap: 4px;
+  background: #E6E9ED;
+  border-radius: 10px;
+  padding: 4px;
+  align-self: flex-start;
+}
+
+.p04-tabs button {
+  border: 0;
+  background: transparent;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mute);
+  cursor: pointer;
+}
+
+.p04-tabs button.on {
+  background: var(--white);
+  color: var(--navy);
+  box-shadow: 0 1px 2px rgba(22, 25, 29, .12);
+}
+
+.p04-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.p04-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.p04-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.p04-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.p04-shifts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--bg);
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.p04-shift-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.p04-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.p04-reject-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line-soft);
+}
