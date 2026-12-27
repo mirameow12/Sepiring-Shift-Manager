@@ -77,18 +77,26 @@ export default {
     let submitError = '';
     let submitting = false;
 
+    function getMissingFields() {
+      const missing = [];
+      if (!selectedDate) missing.push('Which shift do you want to swap?');
+      if (!selectedColId) missing.push('Swap with');
+      if (!reasonText.trim()) missing.push('Reason');
+      return missing;
+    }
+
     function getValidation() {
       const myAssign = myShifts.find((s) => s.date === selectedDate);
       const colleague = colleagues.find((c) => c.id === selectedColId);
       const colAssign = dateAssignments.get(selectedDate)?.get(selectedColId);
 
       if (!myAssign || !colleague) {
-        return { ok: false, blockMsg: 'Please pick a shift and a colleague.', myAssign, colleague, colAssign };
+        return { ok: false, blockMsg: '', myAssign, colleague, colAssign };
       }
       if (!colAssign) {
         return {
           ok: false,
-          blockMsg: `${colleague.name} is not scheduled (off or on leave) on ${shortDate(selectedDate)}. Pick someone else.`,
+          blockMsg: `${colleague.name} is not scheduled (off or on leave) on ${shortDate(selectedDate)}. Please pick someone else.`,
           myAssign, colleague, colAssign,
         };
       }
@@ -96,25 +104,36 @@ export default {
         const label = SHIFTS[myAssign.shiftType]?.label || myAssign.shiftType;
         return {
           ok: false,
-          blockMsg: `${colleague.name} is also on ${label} that day. Pick someone else.`,
+          blockMsg: `${colleague.name} is also on ${label} shift that day. Please pick someone else.`,
           myAssign, colleague, colAssign,
         };
       }
       return { ok: true, blockMsg: '', myAssign, colleague, colAssign };
     }
 
+    function getAlertMessage(validation) {
+      if (validation.blockMsg) return validation.blockMsg;
+      const missing = getMissingFields();
+      if (missing.length) return `Please answer all the questions.`;
+      return submitError;
+    }
+
     function draw() {
-      const { ok, blockMsg, myAssign, colleague, colAssign } = getValidation();
+      const validation = getValidation();
+      const { ok, myAssign, colleague, colAssign } = validation;
+      const missing = getMissingFields();
+      const canSubmit = ok && missing.length === 0 && !submitting;
       const firstName = (colleague?.name || '').split(' ')[0] || 'Your colleague';
       const myShift = SHIFTS[myAssign?.shiftType];
       const colShift = SHIFTS[colAssign?.shiftType];
-      const errorToShow = blockMsg || submitError;
+      const errorToShow = getAlertMessage(validation);
 
       bodyEl.innerHTML = `
         <form class="card stack" id="swap-form" novalidate>
           <label class="lbl">
             Which shift do you want to swap?
-            <select class="inp" name="date" id="swap-date">
+            <select class="inp" name="date" id="swap-date" required>
+              <option value="" ${!selectedDate ? 'selected' : ''}>-- Select a shift --</option>
               ${myShifts.map((s) => {
                 const label = SHIFTS[s.shiftType]?.label || s.shiftType;
                 return `<option value="${esc(s.date)}" ${s.date === selectedDate ? 'selected' : ''}>
@@ -126,7 +145,8 @@ export default {
 
           <label class="lbl">
             Swap with
-            <select class="inp" name="colleague" id="swap-colleague">
+            <select class="inp" name="colleague" id="swap-colleague" required>
+              <option value="" ${!selectedColId ? 'selected' : ''}>-- Select a colleague --</option>
               ${colleagues.map((c) => `
                 <option value="${esc(c.id)}" ${c.id === selectedColId ? 'selected' : ''}>
                   ${esc(c.name)}
@@ -148,15 +168,15 @@ export default {
           </label>
 
           <p class="p12-note">
-            ${esc(firstName)} agrees first, then the manager approves. You’ll get a notification at each step.
+            ${esc(firstName)} needs to agree first. After the manager approves, you’ll get a notification.
           </p>
 
-          <button type="submit" class="btn wide" ${(!ok || submitting) ? 'disabled' : ''}>
+          <button type="submit" class="btn wide" id="swap-submit" ${canSubmit ? '' : 'disabled'}>
             ${submitting ? 'Sending…' : 'Send swap request'}
           </button>
         </form>
 
-        ${errorToShow ? `<p class="form-error" role="alert">${esc(errorToShow)}</p>` : ''}`;
+        <p class="form-error" id="p12-alert" role="alert" ${errorToShow ? '' : 'hidden'}>${esc(errorToShow)}</p>`;
 
       bodyEl.querySelector('#swap-date').addEventListener('change', (e) => {
         selectedDate = e.target.value;
@@ -173,6 +193,18 @@ export default {
       bodyEl.querySelector('#swap-reason').addEventListener('input', (e) => {
         reasonText = e.target.value;
         if (submitError) submitError = '';
+        const currentValidation = getValidation();
+        const currentMissing = getMissingFields();
+        const submitBtn = bodyEl.querySelector('#swap-submit');
+        const alertEl = bodyEl.querySelector('#p12-alert');
+        if (submitBtn) {
+          submitBtn.disabled = !(currentValidation.ok && currentMissing.length === 0 && !submitting);
+        }
+        if (alertEl) {
+          const msg = getAlertMessage(currentValidation);
+          alertEl.textContent = msg;
+          alertEl.hidden = !msg;
+        }
       });
 
       bodyEl.querySelector('#swap-form').addEventListener('submit', async (e) => {
