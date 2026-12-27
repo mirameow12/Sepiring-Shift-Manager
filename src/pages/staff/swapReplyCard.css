@@ -1,0 +1,35 @@
+/* Shared "Needs reply" swap card used in P10 Home and P14 My requests */
+.swap-reply-card {
+  border-color: #E2C665;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.swap-reply-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.swap-reply-head strong {
+  font-size: 16px;
+}
+
+.swap-reply-msg {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.swap-reply-reason {
+  margin: 0;
+}
+
+.swap-reply-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 2px;
+}
