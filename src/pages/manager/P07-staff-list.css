@@ -1,0 +1,111 @@
+
+/* P07 Staff List
+   Page-specific styles only.
+   Shared main.css remains unchanged.
+*/
+
+.p07 {
+  display: grid;
+  grid-template-columns: minmax(0, 2.1fr) minmax(260px, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.p07 .p07-list {
+  padding: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* Search and filter */
+
+.p07 .p07-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  gap: 12px;
+  padding: 14px;
+}
+
+/* Staff table */
+
+.p07 .p07-table {
+  min-width: 620px;
+}
+
+.p07 .p07-table th,
+.p07 .p07-table td {
+  padding: 10px 9px;
+  vertical-align: middle;
+}
+
+.p07 .p07-table td:last-child {
+  text-align: right;
+}
+
+.p07 .p07-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.p07 .p07-edit {
+  min-height: 32px;
+  padding: 0 12px;
+  font-size: 12px;
+}
+
+/* Add and edit form */
+
+.p07 .p07-editor {
+  min-width: 0;
+}
+
+.p07 .p07-editor h2 {
+  margin-bottom: 14px;
+}
+
+.p07 .p07-editor p {
+  margin: 0;
+}
+
+.p07 .p07-check {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+}
+
+.p07 .p07-check input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--teal-dark);
+}
+
+/* Action buttons */
+
+.p07 .p07-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.p07 .p07-buttons button {
+  padding: 0 12px;
+}
+
+.p07 input[readonly] {
+  background: var(--bg);
+  color: var(--muted);
+}
+
+/* Responsive layout */
+
+@media (max-width: 1150px) {
+  .p07 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .p07 .p07-filters {
+    grid-template-columns: 1fr;
+  }
+}
