@@ -1,0 +1,21 @@
+/* P12 Request a swap page-specific styles */
+.p12-preview {
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+}
+
+.p12-preview strong {
+  font-weight: 700;
+}
+
+.p12-note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.45;
+}
