@@ -1,0 +1,192 @@
+
+/* P08 Reports — page-specific styling */
+
+.p08 {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Report filters */
+
+.p08 .p08-filters {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr 1.3fr;
+  gap: 14px;
+  align-items: end;
+}
+
+.p08 .p08-submit,
+.p08 [data-error] {
+  grid-column: 1 / -1;
+}
+
+/* Report results */
+
+.p08 .p08-result {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+/* Summary cards */
+
+.p08 .p08-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.p08 .p08-stat {
+  min-width: 0;
+}
+
+.p08 .p08-stat p {
+  margin: 0 0 8px;
+  font-size: 13px;
+}
+
+.p08 .p08-stat strong {
+  display: block;
+  font-size: 32px;
+  line-height: 1.15;
+  color: var(--navy);
+}
+
+/* Report table */
+
+.p08 .p08-report {
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.p08 .p08-report-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 16px 18px;
+}
+
+.p08 .p08-table {
+  min-width: 650px;
+}
+
+.p08 .p08-table td {
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.p08 .p08-note {
+  margin: 0;
+  padding: 10px 18px;
+}
+
+.p08 .p08-print-heading {
+  display: none;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1050px) {
+
+  .p08 .p08-filters,
+  .p08 .p08-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 500px) {
+
+  .p08 .p08-filters {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+/* PDF export layout */
+
+@media print {
+
+  @page {
+    size: A4 landscape;
+    margin: 12mm;
+  }
+
+  body:has(.p08) {
+    background: white;
+    font-size: 11pt;
+  }
+
+  body:has(.p08) .m-side,
+  body:has(.p08) #toast,
+  .p08 .page-header,
+  .p08 .p08-filters {
+    display: none !important;
+  }
+
+  body:has(.p08) .m-shell,
+  body:has(.p08) .m-main {
+    display: block;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    min-height: 0;
+  }
+
+  .p08 .p08-print-heading {
+    display: block;
+  }
+
+  .p08 .p08-print-heading p {
+    margin: 4px 0 12px;
+  }
+
+  .p08 .p08-summary {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    break-inside: avoid;
+  }
+
+  .p08 .p08-stat {
+    padding: 10px;
+  }
+
+  .p08 .p08-stat strong {
+    font-size: 24px;
+  }
+
+  .p08 .p08-report,
+  .p08 .table-wrap {
+    overflow: visible;
+  }
+
+  .p08 .p08-table {
+    min-width: 0;
+    width: 100%;
+    font-size: 10pt;
+  }
+
+  .p08 .p08-table thead {
+    display: table-header-group;
+  }
+
+  .p08 .p08-table th,
+  .p08 .p08-table td {
+    padding: 6px;
+  }
+
+  .p08 .p08-table tr {
+    break-inside: avoid;
+  }
+
+  .p08 .chip {
+    border: 1px solid #aaa;
+    color: #222;
+  }
+
+}
