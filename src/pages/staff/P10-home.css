@@ -1,0 +1,35 @@
+/* P10 Home (staff, phone layout) */
+.p10-hello { margin-bottom: 14px; }
+.p10-hello p { margin: 0 0 2px; }
+.p10-hello h1 { margin: 0; font-size: 24px; }
+
+.p10-sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.p10-sec-head h2 { margin: 0; font-size: 16px; }
+.p10-sec-head a { color: var(--teal-dark); font-weight: 600; text-decoration: none; }
+
+.p10-today { display: flex; flex-direction: column; gap: 10px; }
+.p10-today-shift { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 10px; }
+.p10-shift-name { font-size: 20px; }
+.p10-today-shift.O { background: var(--info-bg); }
+.p10-today-shift.O .p10-shift-name { color: var(--navy); }
+.p10-today-shift.C { background: #EDE7F6; }
+.p10-today-shift.C .p10-shift-name { color: #4A2C7A; }
+.p10-today-shift.LEAVE { background: var(--warn-bg); }
+.p10-today-shift.LEAVE .p10-shift-name { color: var(--warn); }
+.p10-today-shift.OFF { background: #F1F3F5; }
+.p10-today-shift .chip.info { background: var(--white); color: var(--navy); }
+.p10-next { display: flex; flex-direction: column; gap: 2px; padding-top: 10px; border-top: 1px solid var(--line-soft); font-size: 15px; }
+
+.p10-links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.p10-link { display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: inherit; }
+.p10-link strong { color: var(--navy); font-size: 15px; }
+.p10-link:hover { border-color: var(--navy); }
+
+.p10-notes { padding: 0; overflow: hidden; margin-top: 8px; }
+.p10-note { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-bottom: 1px solid var(--line-soft); color: inherit; text-decoration: none; }
+.p10-note:last-child { border-bottom: 0; }
+.p10-note.unread { background: #F5FAF9; }
+.p10-note-text { display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
+.p10-dot { width: 8px; height: 8px; margin-top: 6px; border-radius: 50%; background: var(--teal); flex-shrink: 0; }
+.p10-none { margin: 8px 0 0; }
+#p10-reply:empty { display: none; }
