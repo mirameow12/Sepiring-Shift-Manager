@@ -1,0 +1,19 @@
+.p15-who { margin: 0 0 -10px; }
+.p15-h { font-size: 14px; color: var(--muted); margin-top: 6px; }
+.p15-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.p15-top h2 { font-size: 16px; }
+
+.p15-open { border: 2px solid #E8C04A; display: flex; flex-direction: column; gap: 14px; }
+.p15-facts { display: grid; grid-template-columns: 88px 1fr; gap: 6px 10px; margin: 0; font-size: 14px; }
+.p15-facts dt { color: var(--muted); }
+.p15-facts dd { margin: 0; }
+
+.p15-free { margin: 0; padding: 10px 12px; border-radius: 8px; font-size: 14px; }
+.p15-free.ok { background: var(--ok-bg); color: var(--ok); }
+.p15-free.warn { background: var(--warn-bg); color: var(--warn); }
+
+.p15-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.p15-btns .btn, .p15-btns .btn2 { min-height: 46px; }
+
+.p15-past { display: flex; flex-direction: column; gap: 4px; }
+.p15-past p { margin: 0; }
