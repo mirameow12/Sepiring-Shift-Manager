@@ -103,22 +103,45 @@ function renderShiftList(shifts) {
   `;
 }
 
-function renderSlip(slipUrl) {
-  const url = safeUrl(slipUrl);
-
-  if (!url) {
-    return '<p class="muted small">No MC slip attached.</p>';
+function renderSlip(slipData, slipUrl) {
+  // New requests: display the Base64 image saved in Firestore.
+  if (
+    typeof slipData === 'string' &&
+    /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+=*$/.test(slipData)
+  ) {
+    return `
+      <div class="p05-slip">
+        <img
+          src="${slipData}"
+          alt="Medical certificate attachment"
+          loading="lazy"
+        >
+        <a href="${slipData}" target="_blank" rel="noopener noreferrer">
+          View attached MC slip
+        </a>
+      </div>
+    `;
   }
 
-  return `
-    <div class="p05-slip">
-      <img src="${esc(url)}" alt="Medical certificate attachment"
-        onerror="this.style.display='none'">
-      <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">
-        View attached MC slip
-      </a>
-    </div>
-  `;
+  // Older requests: continue supporting Firebase Storage URLs.
+  const url = safeUrl(slipUrl);
+
+  if (url) {
+    return `
+      <div class="p05-slip">
+        <img
+          src="${esc(url)}"
+          alt="Medical certificate attachment"
+          onerror="this.style.display='none'"
+        >
+        <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">
+          View attached MC slip
+        </a>
+      </div>
+    `;
+  }
+
+  return '<p class="muted small">No MC slip attached.</p>';
 }
 
 function renderRequest(request, staffMap, assignments, busyIds) {
@@ -165,7 +188,7 @@ function renderRequest(request, staffMap, assignments, busyIds) {
       ${request.type === 'MC' ? `
         <div class="p05-section">
           <span class="p05-label">Medical certificate</span>
-          ${renderSlip(request.slipUrl)}
+          ${renderSlip(request.slipData, request.slipUrl)}
         </div>
       ` : ''}
 
